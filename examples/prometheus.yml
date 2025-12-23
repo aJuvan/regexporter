@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'regexporter'
+    # Probably not a good idea to scrape too often
+    # Set this to 24h or similar in production
+    scrape_interval: 1m
+    metrics_path: /probe
+    params:
+      module: [registry]
+    static_configs:
+      - targets:
+        - example.si
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: regexporter:9116
