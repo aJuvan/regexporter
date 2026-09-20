@@ -19,3 +19,9 @@ scrape_configs:
         target_label: instance
       - target_label: __address__
         replacement: regexporter:9116
+  - job_name: 'regexporter-meta'
+    scrape_interval: 5m
+    metrics_path: /meta
+    static_configs:
+      - targets:
+        - regexporter:9116

@@ -8,6 +8,7 @@ import (
 )
 
 func main() {
+	http.HandleFunc("/meta", regexporter.MetadataHandler)
 	http.HandleFunc("/probe", regexporter.ProbeHandler)
 	fmt.Println("[INFO] Starting regexporter on :9116")
 	if err := http.ListenAndServe(":9116", nil); err != nil {
